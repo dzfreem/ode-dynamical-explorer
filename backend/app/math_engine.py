@@ -74,7 +74,7 @@ def simulate_system(
         return [float(f_dx(curr_x, curr_y)), float(f_dy(curr_x, curr_y))]
 
     t_eval = np.linspace(t_span[0], t_span[1], num_points)
-    sol = solve_ivp(rhs, t_span, initial_state, t_eval= t_eval, method="RK45", rtol= 1e-6, atol= 1e-9)
+    sol = solve_ivp(rhs, t_span, initial_state, t_eval=t_eval, method="RK45", rtol= 1e-6, atol= 1e-9)
 
     if not sol.success: 
         raise RuntimeError(f"ODE solver failed: {sol.message}")
