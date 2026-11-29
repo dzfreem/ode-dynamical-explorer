@@ -65,6 +65,15 @@
                 <button type="button" id="clear-btn" class="btn-secondary">Clear Paths</button>
             </div>
 
+            <!-- Save Custom Preset Section -->
+            <section class="control-group save-group">
+                <label for="save-name-input">Save Current System as Preset</label>
+                <input type="text" id="save-name-input" placeholder="e.g., Duffing Oscillator" maxLength="100" />
+                <input type="text" id="save-desc-input" placeholder="Optional description..." />
+                <button type="button" id="save-preset-btn" class="btn-secondary">Save Preset to Database</button>
+                <div id="save-success" class="success-banner hidden"></div>
+            </section>
+
             <section class="control-group">
                 <label>Equilibrium Points & Stability</label>
                 <div id="equilibria-list" class='equilibria-list'>

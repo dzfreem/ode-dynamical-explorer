@@ -30,6 +30,11 @@ const phaseCtx = phaseCanvas.getContext("2d");
 const tsCanvas = document.getElementById("timeseries-canvas");
 const tsCtx = tsCanvas.getContext("2d");
 
+// --- Save Custom Preset ---
+const saveNameInput = document.getElementById("save-name-input");
+const saveDescInput = document.getElementById("save-desc-input");
+const saveSuccess = document.getElementById("save-success");
+
 // --- Coordinate Transformations (World Math <-> Screen Pixels) ---
 function getBounds() {
     return {
@@ -356,6 +361,61 @@ phaseCanvas.addEventListener("click", (e) => {
     y0Input.value = wy.toFixed(2);
     runFullSimulation(false); // Add new trajectory without resetting existing ones    
 });
+
+async function saveCustomPreset() {
+    hideError();
+    saveSuccess.classList.add("hidden");
+
+    const name = saveNameInput.value.trim();
+    if (!name) {
+        showError("Please enter a name for your preset before saving.")
+        return;
+    }
+
+    const { xMin, xMax, yMin, yMax } = getBounds();
+    const payload = {
+        name,
+        description: saveDescInput.value.trim() || null,
+        dx_dt: dxInput.value.trim(),
+        dy_dt: dyInput.value.trim(),
+        default_params: readParamsFromUI(),
+        default_initial: [parseFloat(x0Input.value), parseFloat(y0Input.value)],
+        x_range: [xMin, xMax],
+        y_range: [yMin, yMax],
+    };
+
+    try {
+        const res= await fetch(`${API_BASE}/api/presets`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+        });
+
+        if (!res.ok) {
+            const err = await res.json();
+            throw new Error(err.detail || "Failed to save preset");
+        }
+
+        const saved = await res.json();
+
+        // Add newly saved preset to local array and dropdown without losing current canvas
+        presets.push(saved);
+        const opt = document.createElement("option");
+        opt.value = presets.length - 1;
+        opt.textContent = saved.name;
+        presetSelect.appendChild(opt);
+        presetSelect.value = String(presets.length - 1);
+
+        saveNameInput.value = "";
+        saveDescInput.value = "";
+        saveSuccess.textContent = `Saved "${saved.name}" to SQLite`;
+        saveSuccess.classList.remove("hidden");
+    } catch (err) {
+        showError(err.message);
+    }
+}
+
+document.getElementById("save-preset-btn").addEventListener("click", saveCustomPreset);
 
 // Initialize on load
 
