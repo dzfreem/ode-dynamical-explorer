@@ -33,7 +33,7 @@ def parse_ode_system(dx_str: str, dy_str: str, param_names: list[str]):
     x, y = sp.symbols("x y", real=True)
     params = {name: sp.Symbol(name, real=True) for name in param_names}
 
-    local_dict = {"x": x, "y": y, **params, **SAFE_MATH_ENV}
+    local_dict = {"x": x, "y": y, **SAFE_MATH_ENV, **params}
 
     try:
         dx_expr = parse_expr(dx_str, local_dict=local_dict, transformations=TRANSFORMATIONS)

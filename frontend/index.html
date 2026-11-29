@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ODE & Dynamical Systems Explorer</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <header class="top-bar">
+        <h1>ODE & Dynamical Systems Explorer</h1>
+        <span class="subtitle">2D Phase Portrait & Linear Stability Analyzer</span>
+    </header>
+
+    <main class="workspace">
+        <!-- Left Control Panel -->
+        <aside class="controls-panel">
+            <section class="control-group">
+                <label for="preset-select">Load Classic Preset</label>
+                <select id="preset-select">
+                    <option value="">-- Loading Presets... --</option>
+                </select>
+                <p id="preset-desc" class="hint-text"></p>
+            </section>
+
+            <section class="control-group">
+                <label for="dx-input">dx/dt =</label>
+                <input type="text" id="dx-input" value="alpha*x - beta*x*y" spellcheck="false" />
+
+                <label for="dy-input">dy/dt =</label>
+                <input type="text" id="dy-input" value="delta*x*y - gamma*y" spellcheck="false" />
+            </section>
+            
+            <section class="control-group">
+                <div class="group-header">
+                    <label>Parameters</label>
+                    <button type="button" id="add-param-btn" class="btn-small">+ Add</button>
+                </div>
+                <div id="params-container" class="params-grid"></div>
+            </section>
+
+            <section class="control-group">
+                <label>Initial Conditions (x<sub>0</sub>, y<sub>0</sub>) & Time</label>
+                <div class="inline-inputs">
+                    <input type="number" id="x0-input" step=".1" value="10" title="x0" />
+                    <input type="number" id="y0-input" step=".1" value="5" title="y0" />
+                    <input type="number" id="tmax-input" step="1" min="1" max="200" value="20" title="t_max" />  
+                </div>
+            </section>
+
+            <section class="control-group">
+                <label>Viewport Bounds [min, max]</label>
+                <div class="inline-inputs">
+                    <input type="number" id="xmin-input" step="1" value="0" />
+                    <input type="number" id="xmax-input" step="1" value="25" />
+                    <input type="number" id="ymin-input" step="1" value="0" />
+                    <input type="number" id="ymax-input" step="1" value="15" />
+                </div>
+            </section>
+
+            <div id="error-banner" class="error-banner hidden"></div>
+
+            <div class="button-row">
+                <button type="button" id="run-btn" class="btn-primary">Simulate & Analyze</button>
+                <button type="button" id="clear-btn" class="btn-secondary">Clear Paths</button>
+            </div>
+
+            <section class="control-group">
+                <label>Equilibrium Points & Stability</label>
+                <div id="equilibria-list" class='equilibria-list'>
+                    <p class="hint-text">Run simulation to inspect fixed points.</p>
+                </div>
+            </section>
+        </aside>
+
+        <!-- Right Visualization Area -->
+        <section class="canvas-area">
+            <div class="canvas-card">
+                <div class="canvas-header">
+                    <span>Phase Portrait (y vs. x) - <em>Click anywhere on plot to drop trajectory</em></span>
+                    <span id="cursor-coords" class="coords-readout">(0.00, 0.00)</span>
+                </div>
+                <canvas id="phase-canvas" width="760" height="440"></canvas>
+            </div>
+
+            <div class="canvas-card">
+                <div class="canvas-header">
+                    <span>Time Series: <strong style="color:#38bdf8">x(t)</strong> &amp; <strong style="color:f472b6">y(t)</strong></span>
+                </div>
+                <canvas id="timeseries-canvas" width="760" height="190"></canvas>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -88,9 +88,9 @@ def run_simulation(req: schemas.SimulationRequest):
         )
         return {"trajectory": trajectory, "vector_field": vector_field}
     except ValueError as exc:
-        raise HTTPException(status_code=400, details=str(exc)) from exc
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
     except RuntimeError as exc:
-        raise HTTPException(status_code=422, details=str(exc)) from exc
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
 
 @app.post("/api/analyze")
 def run_analysis(req: schemas.AnalyzeRequest):
