@@ -1,6 +1,6 @@
 
 ODE & Dynamical Systems Explorer
-
+![App Screenshot](frontend/screenshot.png)
 A full-stack computational mathematics web application for simulating, visualizing, and performing linear stability analysis on 2D systems of autonomous ordinary differential equations (\(\frac{dx}{dt} = f(x, y)\), \(\frac{dy}{dt} = g(x, y)\)).
 Built with a Python / FastAPI numerical and symbolic backend (SymPy, SciPy, NumPy, SQLAlchemy) and a zero-dependency HTML5 Canvas / Vanilla JavaScript frontend.
 
